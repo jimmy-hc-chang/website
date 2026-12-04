@@ -1,0 +1,122 @@
+[
+ {
+  "t": "Convergence of technological social changes in the development of intelligent technology innovation system in Taiwan",
+  "m": "Chen, D.-K., Chang, H.-C., &amp; Chen, S.-H. (2024). <i>Journal of Scientometric Research</i>, 13(3s).",
+  "z": "以 WoS 與專利資料的科學計量圖譜、社會網絡分析、AHP 與訪談，描繪台灣智慧科技創新系統中技術與社會變遷的匯流。",
+  "links": [
+   [
+    "https://doi.org/10.5530/jscires.20041160",
+    "DOI"
+   ]
+  ],
+  "e": "Maps how technological and social change converge in Taiwan's intelligent technology innovation system, combining scientometric mapping of Web of Science publications and patents, social network analysis, AHP and expert interviews."
+ },
+ {
+  "t": "CATIA軟體專利申請之技術分析 (Technical analysis of CATIA software patent applications)",
+  "m": "許心俞、<b>張弘佶</b>、張元、王信文 (Hsu, H.-Y., Chang, H.-C., Chang, W., &amp; Wang, H.-W.) (2023). <i>北商學報</i> (Journal of National Taipei College of Business), 41, 29–56. Corresponding author 通訊作者. Industry–academia collaboration 產學合作論文.",
+  "z": "碩士班期間與指導教授進行的產學合作研究，合作對象為青滕國際創辦人兼總經理許心俞：針對該公司使用的 CATIA 二次開發做專利佈局分析。研究分析 1983–2020 年中國大陸、美國、歐盟、日本與臺灣的 CATIA 相關專利申請案，以 AHP 與德菲法找出關鍵技術：各國皆以自動化設計為主，G06F 119 是快速崛起、應及早佈局的技術。",
+  "links": [],
+  "e": "An industry–academia collaboration during my MBA, with my master's advisor, for 青滕國際 (founder and general manager 許心俞): patent landscaping for the company's secondary development of CATIA. We analysed CATIA-related patent applications in mainland China, the United States, the EU, Japan and Taiwan from 1983 to 2020 and used AHP and the Delphi method to identify key technologies: automated design dominates in every jurisdiction, and IPC class G06F 119 is a fast-rising area worth patenting early."
+ },
+ {
+  "t": "When rankings become law, a few authors can change who qualifies",
+  "m": "Chang, J. H.-C. <span class=\"status\">Under review · <i>Nature Human Behaviour</i></span>",
+  "z": "各國把大學排名寫進移民與政策門檻。完整重算萊頓排名後發現，少數跨國掛名作者就能讓大學名次大幅移動（完整計數中位數 221 名，分數計數 86 名），三分之一跨過法規使用的名次線。",
+  "links": [
+   [
+    "https://doi.org/10.5281/zenodo.22913363",
+    "Data &amp; code · Zenodo"
+   ]
+  ],
+  "matched": 1
+ },
+ {
+  "t": "Auditing an OpenAlex-based university ranking: Indicator coverage in the CWTS Leiden Ranking Open Edition",
+  "m": "Chang, J. H.-C. <span class=\"status\">Submitted · <i>Quantitative Science Studies</i></span>",
+  "z": "稽核以 OpenAlex 建立的萊頓排名開放版（2,831 所大學）：指標實際涵蓋的產出比例從 9% 到 99% 不等，同一個指標標籤背後的範圍差距很大，卻沒有被揭露。",
+  "links": [
+   [
+    "https://doi.org/10.5281/zenodo.22304185",
+    "Analysis archive · Zenodo"
+   ]
+  ],
+  "matched": 1
+ },
+ {
+  "t": "What does a “top 2%” listing certify? Classification and reward in the Stanford–Elsevier list",
+  "m": "Chang, J. H.-C. <span class=\"status\">Submitted · <i>Research Evaluation</i></span>",
+  "z": "史丹佛—Elsevier「前 2% 科學家」名單已被用於薪資與獎勵；本文檢驗子領域歸屬如何改變誰能進入名單，以及這些名單作為制度規則有多穩健。",
+  "links": [
+   [
+    "https://doi.org/10.5281/zenodo.23552841",
+    "Replication package · Zenodo"
+   ]
+  ]
+ },
+ {
+  "t": "The geography of geocoding failure: Non-random missingness in open-infrastructure spatial scientometrics, and the limits of its correction by inverse-probability weighting",
+  "m": "Chang, J. H.-C. <span class=\"status\">Revise &amp; resubmit · <i>Journal of Informetrics</i></span>",
+  "z": "OpenAlex 機構資料的地理定位失敗並非隨機，而是集中在特定國家與地區；本文量化這種缺漏，並說明以反機率加權校正的極限。",
+  "links": [],
+  "matched": 1
+ },
+ {
+  "t": "Spurious nodes and projected edges: Network construction and covariate inference in co-membership networks",
+  "m": "Chang, J. H.-C. <span class=\"status\">Major revision · <i>Social Networks</i></span>",
+  "z": "以機構字串建構共同成員網絡時，網絡的建構方式會產生假節點與投影邊；本文說明這些建構選擇如何影響共變數推論。",
+  "links": [
+   [
+    "https://doi.org/10.5281/zenodo.21843396",
+    "scpark-network · Zenodo"
+   ]
+  ],
+  "matched": 1
+ },
+ {
+  "t": "Who counts as the university? Institution name disambiguation and the accuracy of patent indicators: Evidence from Taiwan",
+  "m": "Chang, J. H.-C. <span class=\"status\">Submitted · <i>Scientometrics</i></span>",
+  "z": "以台灣為例，大學專利的受讓人名稱比對規則不同，算出的大學專利數就不同；本文量化名稱消歧對專利指標準確度的影響。",
+  "links": [],
+  "matched": 1
+ },
+ {
+  "t": "Full coverage changes the open access decision: Evidence from Taiwan’s transformative and discount agreements, 2019–2026",
+  "m": "Chang, J. H.-C. <span class=\"status\">Submitted · <i>The Journal of Academic Librarianship</i></span>",
+  "z": "分析台灣 2019–2026 年的轉型協議與折扣協議：協議是否全額涵蓋出版費，會改變作者選擇開放取用的決定。",
+  "links": [],
+  "matched": 1
+ },
+ {
+  "t": "The label travels, the meaning does not: Official technology classifications and the cross-national evidence on the twin transition",
+  "m": "Chang, J. H.-C. <span class=\"status\">Submitted · <i>Technology in Society</i></span>",
+  "z": "各國官方技術分類用同一個標籤，指的卻不是同一批技術；本文檢視這種差異如何影響綠色與數位「雙轉型」的跨國證據。",
+  "links": [],
+  "matched": 1
+ },
+ {
+  "t": "Kinship, computation, and the limits of the tree: Diagnostic HGIS visualization of a Hakka lineage archive",
+  "m": "Chang, J. H.-C. <span class=\"status\">Revised version under review · <i>Digital Scholarship in the Humanities</i></span>",
+  "z": "以歷史地理資訊系統視覺化一個客家宗族的族譜檔案，說明樹狀結構在呈現親屬關係上的限制，並以視覺化作為檢查資料的工具。",
+  "links": [],
+  "matched": 1
+ },
+ {
+  "t": "TACIT: An auditable, locally deployable Python tool for LLM-assisted qualitative coding with codebook provenance",
+  "m": "Chen, S.-H., &amp; Chang, H.-C. <span class=\"status\">Under review · <i>SoftwareX</i></span>",
+  "z": "可在本機部署的 Python 工具，以大型語言模型輔助質性編碼，並完整記錄編碼簿的來源與修改歷程，讓編碼過程可稽核。",
+  "links": [
+   [
+    "https://doi.org/10.5281/zenodo.22882168",
+    "TACIT software · Zenodo"
+   ]
+  ],
+  "matched": 1
+ },
+ {
+  "t": "Green technology transformation in STIS framework: An empirical study of hybrid MCDM analysis",
+  "m": "Chen, S.-H., &amp; Chang, H.-C. <span class=\"status\">Under review · <i>Journal of Scientific &amp; Industrial Research</i></span>",
+  "z": "在科技創新系統架構下，以混合多準則決策分析探討綠色科技轉型的關鍵因素。",
+  "links": [],
+  "matched": 1
+ }
+]
