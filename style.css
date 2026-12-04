@@ -284,6 +284,7 @@ dl.cv{margin:0;display:grid;gap:18px}
 .teachfigs .teachfig{margin:0;max-width:none}
 @media (max-width:600px){.teachfigs{grid-template-columns:1fr}}
 .q1note{font-style:normal;font-size:.78em;opacity:.8}
+.coauth ul{margin:2px 0 10px;padding-left:1.2em;font-size:.9rem}.coauth li{margin:2px 0}.coauth p{margin:6px 0 0}
 
 /* code page v3 */
 .pkgindex{width:100%;border-collapse:collapse;margin:26px 0 10px;font-size:.95rem;background:var(--paper);border:1px solid var(--line)}
