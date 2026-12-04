@@ -145,12 +145,12 @@ def html_escape(x):
 years = sorted({r["year"] for r in CONF}, reverse=True)
 conf_html = "".join(f'<h3 class="c-year">{y} <span>{sum(1 for r in CONF if r["year"]==y)}</span></h3><ol class="confs">' + "".join(conf_item(r) for r in CONF if r["year"]==y) + "</ol>" for y in years)
 N_CONF = len(CONF); N_AWARD = sum(1 for r in CONF if r["award"])
-AW_ROWS = "".join(f'<li><span class="tag award">Best Paper Award 最佳論文獎</span> <b>{html_escape(r["venue"])}</b>, {r["year"]} — <span class="c-title">{html_escape(r["title"])}</span> ({html_escape(r["authors"]).replace("Hung-Chi Chang", "<b>Hung-Chi Chang</b>").replace("張弘佶", "<b>張弘佶</b>")})</li>' for r in sorted([r for r in CONF if r["award"]], key=lambda r: -r["year"]))
+AW_ROWS = "".join(f'<li><span class="tag award">Best Paper Award 最佳論文獎</span> <b>{html_escape(r["venue"])}</b>{(' <span lang="zh-Hant">中華民國科技管理學會年會</span>') if "Management of Technology" in r["venue"] else ""}, {r["year"]} — <span class="c-title">{html_escape(r["title"])}</span> ({html_escape(r["authors"]).replace("Hung-Chi Chang", "<b>Hung-Chi Chang</b>").replace("張弘佶", "<b>張弘佶</b>")})</li>' for r in sorted([r for r in CONF if r["award"]], key=lambda r: -r["year"]))
 
 WP = json.load(open(ROOT / "wp.json", encoding="utf8"))
 STAGE = {"Analysis in progress": "分析中", "Draft": "初稿", "Design complete": "設計完成", "First analysis complete": "第一輪分析完成", "Planned": "構想", "Revising for a new journal": "改寫轉投中"}
 _WT = diagrams.wp_thumbs()
-wp_rows = "".join(f'<tr><td class="wp-th">{_WT[i]}</td><td><span class="wp-en">{html_escape(w["t"])}</span><span class="wp-zh" lang="zh-Hant">{w["z"]}</span></td><td><i>{html_escape(w["j"])}</i></td><td><span class="tag">{w["s"]} {STAGE[w["s"]]}</span></td></tr>' for i, w in enumerate(WP))
+wp_rows = "".join(f'<tr><td class="wp-th">{_WT[i]}</td><td><span class="wp-en">{html_escape(w["t"])}</span><span class="wp-zh" lang="zh-Hant">{w["z"]}</span>{('<span class="wp-co">' + html_escape(w["a"]) + ' <span lang="zh-Hant">' + w["az"] + '</span></span>') if w.get("a") else ""}</td><td><i>{html_escape(w["j"])}</i></td><td class="wp-st"><span class="stg"><span>{w["s"]}</span><span lang="zh-Hant">{STAGE[w["s"]]}</span></span></td></tr>' for i, w in enumerate(WP) if w["s"] != "Planned")
 UR = json.load(open(ROOT / "ur.json", encoding="utf8"))
 def _ym(s):
     if not s: return "—"
@@ -161,13 +161,14 @@ def jline(u):
     r = u.get("jcr")
     if r:
         s += f'<span class="jcr">JCR 2025 · JIF {r["jif"]}</span>'
-        for c in r["cats"]:
+        cats = [c for c in r["cats"] if c[0] == "Q1"] or r["cats"]
+        for c in cats:
             q, en, zh, rk, ed = c[:5]; m = c[5] if len(c) > 5 else "JIF"
-            s += f'<span class="jcat"><b class="q {q.lower()}">{q}</b> {html_escape(en)} <span lang="zh-Hant">{zh}</span> ({m} {rk}, {ed})</span>'
+            s += f'<span class="jcat"><b class="q {q.lower()}">{q}</b> {html_escape(en)} <span lang="zh-Hant">{zh}</span> {('(' + html_escape(c[6]) + ')') if len(c) > 6 else f'({m} {rk}, {ed})'}</span>'
         if r.get("note"): s += f'<span class="jnote">{html_escape(r["note"])}</span>'
     return s + '</p>'
-ur_rows = "".join(f'<li>{_UT[i]}<div><span class="ur-line l{u["line"]}">{diagrams.LINE_TAG[u["line"]]}</span><p class="ur-en">{html_escape(u["en"])}</p><p class="ur-zh" lang="zh-Hant">{u["zh"]}</p><p class="ur-meta"><span class="status">{u["st"]} · {u["stz"]}</span><span>{u["a"]}</span><span>Submitted 投稿 {_ym(u["sub"])}</span><span>External review 外審 {_ym(u["rev"]) if u["rev"] else "not yet 尚未"}</span></p>{jline(u)}</div></li>' for i, u in enumerate(UR))
-N_WP = len(WP)
+ur_rows = "".join(f'<li>{_UT[i]}<div><span class="ur-line l{u["line"]}">{diagrams.LINE_TAG[u["line"]]}</span><p class="ur-en">{html_escape(u["en"])}</p><p class="ur-zh" lang="zh-Hant">{u["zh"]}</p><p class="ur-meta"><span class="status">{u["st"]} · {u["stz"]}</span><span>{u["a"]}</span><span>Submitted 投稿 {_ym(u["sub"])}</span><span>External review 外審 {_ym(u["rev"]) if u["rev"] else "not yet 尚未"}</span></p>{jline(u)}</div></li>' for i, u in sorted(enumerate(UR), key=lambda x: x[1].get("ord", 99)))
+N_WP = sum(1 for w in WP if w["s"] != "Planned")
 N_UR = len(UR)
 N_EXT = sum(1 for u in UR if u.get("rev"))
 N_REV = sum(1 for u in UR if u["st"].startswith("Revis") or "revision" in u["st"].lower())
@@ -189,8 +190,8 @@ home = f'''
   <div>
     <p class="kicker dark">Featured work in progress · 代表作（審查中）</p>
     <h2>When rankings are written into law, a few authors can move a university across the line</h2>
-    <p>Governments increasingly write university rankings into immigration and other policy thresholds. Tracing 20,492 universities from 2010 to 2025 and recomputing the Leiden Ranking, I show that output a university holds only through a few authors also affiliated abroad can move it across those thresholds — and that the counting rule decides how far. The paper went through external review by three referees at <i>Nature Human Behaviour</i> and, after revision, is now under review at the <i>Journal of Informetrics</i>.</p>
-    <p class="zh" lang="zh-Hant">各國把大學排名寫進移民與政策門檻。追蹤 2010–2025 年 20,492 所大學並重算萊頓排名後發現，少數跨國掛名作者就能讓大學跨過這些門檻，而計數規則決定移動幅度。本文曾送 Nature Human Behaviour 外審（三位審稿人），修改後目前在 Journal of Informetrics 審查中。</p>
+    <p>Governments increasingly write university rankings into immigration and other policy thresholds. Tracing 20,492 universities from 2010 to 2025 and recomputing the Leiden Ranking, I show that output a university holds only through a few authors also affiliated abroad can move it across those thresholds — and that the counting rule decides how far. The paper was submitted to <i>Nature Human Behaviour</i> on 1 October 2026, sent for external review on 12 October and reviewed by three referees, whose reports were returned on 13 November 2026. Revised in light of their reports, it was submitted to the <i>Journal of Informetrics</i> on 22 November 2026 and is now under review.</p>
+    <p class="zh" lang="zh-Hant">各國把大學排名寫進移民與政策門檻。追蹤 2010–2025 年 20,492 所大學並重算萊頓排名後發現，少數跨國掛名作者就能讓大學跨過這些門檻，而計數規則決定移動幅度。本文於 2026 年 10 月 1 日投稿 Nature Human Behaviour，10 月 12 日送三位審稿人外審，11 月 13 日收到審查意見；依意見修改後，於 2026 年 11 月 22 日改投 Journal of Informetrics，目前審查中。</p>
   </div>
 </section>
 

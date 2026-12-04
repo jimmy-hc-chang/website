@@ -280,6 +280,9 @@ dl.cv{margin:0;display:grid;gap:18px}
 .wp-st{white-space:nowrap}
 .stg{display:inline-flex;flex-direction:column;gap:1px;font-size:.78rem;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:8px;background:var(--band);color:var(--accent-2)}
 .stg span{white-space:nowrap}
+.teachfigs{display:grid;grid-template-columns:.95fr 1.98fr;gap:22px;margin-top:30px;align-items:start}
+.teachfigs .teachfig{margin:0;max-width:none}
+@media (max-width:600px){.teachfigs{grid-template-columns:1fr}}
 
 /* code page v3 */
 .pkgindex{width:100%;border-collapse:collapse;margin:26px 0 10px;font-size:.95rem;background:var(--paper);border:1px solid var(--line)}
