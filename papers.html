@@ -69,6 +69,17 @@
   <div><b>Jimmy Hung-Chi Chang</b> · <span lang="zh-Hant">張弘佶</span></div>
   <div><a href="https://orcid.org/0000-0002-1326-0675">ORCID 0000-0002-1326-0675</a> · <a href="mailto:dddsss5419@gmail.com">dddsss5419@gmail.com</a></div>
   <div class="muted">Earlier papers appear under the name Hung-Chi Chang.</div>
+  <div class="muted">This site records visitors' IP address and approximate location for visit statistics only. <span lang="zh-Hant">本站記錄訪客的 IP 與大致地區，僅供瀏覽統計。</span></div>
 </div></footer>
+<script>
+(function(){try{
+if(location.protocol==='file:')return;
+try{if(localStorage.getItem('jhc_notrack')==='1')return;}catch(e){}
+var DB='https://chang-family-genealogy-default-rtdb.asia-southeast1.firebasedatabase.app';
+var e={page:location.pathname.split('/').pop()||'index.html',ts:Date.now(),time:new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),ref:document.referrer||'direct',ua:navigator.userAgent.slice(0,150),lang:navigator.language||'',w:screen.width,h:screen.height,ip:'unknown',loc:'',org:'',host:''};
+var send=function(){fetch(DB+'/siteVisits.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e),keepalive:true}).catch(function(){});};
+fetch('https://ipinfo.io/json').then(function(r){return r.json();}).then(function(d){e.ip=d.ip||'unknown';e.loc=[d.city,d.region,d.country].filter(Boolean).join('・');e.org=d.org||'';e.host=d.hostname||'';}).catch(function(){}).then(send);
+}catch(x){}})();
+</script>
 </body>
 </html>
