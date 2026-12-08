@@ -160,8 +160,16 @@
 if(location.protocol==='file:')return;
 try{if(localStorage.getItem('jhc_notrack')==='1')return;}catch(e){}
 var DB='https://chang-family-genealogy-default-rtdb.asia-southeast1.firebasedatabase.app';
-var e={page:location.pathname.split('/').pop()||'index.html',ts:Date.now(),time:new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),ref:document.referrer||'direct',ua:navigator.userAgent.slice(0,150),lang:navigator.language||'',w:screen.width,h:screen.height,ip:'unknown',loc:'',org:'',host:''};
-var send=function(){fetch(DB+'/siteVisits.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e),keepalive:true}).catch(function(){});};
+var t0=Date.now(),vis=0,last=document.visibilityState==='visible'?t0:0,maxS=0,key=null,sent=0;
+var e={page:location.pathname.split('/').pop()||'index.html',ts:t0,time:new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}),ref:document.referrer||'direct',ua:navigator.userAgent.slice(0,150),lang:navigator.language||'',w:screen.width,h:screen.height,ip:'unknown',loc:'',org:'',host:''};
+function scr(){var d=document.documentElement,h=Math.max(1,d.scrollHeight-window.innerHeight);var p=Math.round(Math.min(1,(window.scrollY||d.scrollTop)/h)*100);if(d.scrollHeight<=window.innerHeight)p=100;if(p>maxS)maxS=p;}
+function upd(){if(!key)return;var now=Date.now();var v=vis+(last?now-last:0);var s=Math.round(v/1000);if(s===sent)return;sent=s;
+fetch(DB+'/siteVisits/'+key+'/end.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({dur:s,scroll:maxS,at:now}),keepalive:true}).catch(function(){});}
+document.addEventListener('visibilitychange',function(){var now=Date.now();if(document.visibilityState==='hidden'){if(last){vis+=now-last;last=0;}upd();}else{last=now;}});
+window.addEventListener('pagehide',function(){if(last){vis+=Date.now()-last;last=0;}upd();});
+window.addEventListener('scroll',scr,{passive:true});scr();
+setInterval(function(){if(document.visibilityState==='visible')upd();},20000);
+var send=function(){fetch(DB+'/siteVisits.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)}).then(function(r){return r.json();}).then(function(d){key=d&&d.name;}).catch(function(){});};
 fetch('https://ipinfo.io/json').then(function(r){return r.json();}).then(function(d){e.ip=d.ip||'unknown';e.loc=[d.city,d.region,d.country].filter(Boolean).join('・');e.org=d.org||'';e.host=d.hostname||'';}).catch(function(){}).then(send);
 }catch(x){}})();
 </script>

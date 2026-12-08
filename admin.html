@@ -42,8 +42,8 @@ button.ghost{background:#fff;color:var(--acc)}
     <div class="card"><b>機構／網路</b><div id="byOrg"></div></div>
     <div class="card"><b>頁面</b><div id="byPage"></div></div>
   </div>
-  <div class="card tbl"><table><thead><tr><th>時間</th><th>地區</th><th>機構／網路</th><th>主機名</th><th>頁面</th><th>從哪裡來</th><th>IP</th><th>裝置</th></tr></thead><tbody id="rows"></tbody></table></div>
-  <p class="muted">黃底列：主機名或網路屬於學術網路（edu.tw、TANet）。IP 只能推到網路與大致地區，無法確認是哪一個人。</p>
+  <div class="card tbl"><table><thead><tr><th>時間</th><th>地區</th><th>機構／網路</th><th>主機名</th><th>頁面</th><th>停留</th><th>捲動</th><th>從哪裡來</th><th>IP</th><th>裝置</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="muted">黃底列：主機名或網路屬於學術網路（edu.tw、TANet）。IP 只能推到網路與大致地區，無法確認是哪一個人。停留＝分頁在前景的秒數（切到別的分頁不算），2026-12-08 以後的紀錄才有；「—」代表沒有回報（舊紀錄、或很快關掉）。</p>
 </div>
 </div>
 <script>
@@ -54,6 +54,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const isEdu=v=>/edu\.tw|TANet|Academic|University|大學/i.test((v.host||'')+' '+(v.org||''));
 function dev(ua){ua=ua||'';return /iPhone|Android.+Mobile/.test(ua)?'手機':/iPad|Tablet/.test(ua)?'平板':'電腦'}
+function durTxt(v){if(!v.end||v.end.dur==null)return '—';const s=v.end.dur;return s<60?s+' 秒':Math.floor(s/60)+' 分 '+(s%60)+' 秒'}
 function refShort(r){if(!r||r==='direct')return '直接開啟';try{const u=new URL(r);return u.hostname+u.pathname.replace(/\/$/,'')}catch(e){return r}}
 async function login(){
   $('#err').textContent='';
@@ -65,22 +66,23 @@ async function login(){
   }catch(e){$('#err').textContent=e.message}
 }
 async function load(){
-  $('#rows').innerHTML='<tr><td colspan="8">載入中…</td></tr>';
+  $('#rows').innerHTML='<tr><td colspan="10">載入中…</td></tr>';
   try{
     const r=await fetch(DB+'/siteVisits.json?auth='+token); const d=await r.json();
     if(d&&d.error) throw new Error(/denied/i.test(d.error)?'沒有讀取權限：請確認 Firebase 規則已加入 siteVisits':d.error);
     ALL=d?Object.values(d).filter(v=>v&&v.ts).sort((a,b)=>b.ts-a.ts):[];
     render();
-  }catch(e){$('#rows').innerHTML='<tr><td colspan="8" class="err">'+esc(e.message)+'</td></tr>'}
+  }catch(e){$('#rows').innerHTML='<tr><td colspan="10" class="err">'+esc(e.message)+'</td></tr>'}
 }
+function med(L){const a=L.filter(v=>v.end&&v.end.dur!=null).map(v=>v.end.dur).sort((x,y)=>x-y);if(!a.length)return '—';const m=a[Math.floor(a.length/2)];return m<60?m+' 秒':Math.round(m/60)+' 分'}
 function tally(list,f){const m={};list.forEach(v=>{const k=f(v)||'（未知）';m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,n])=>'<div class="bar"><span>'+esc(k)+'</span><b>'+n+'</b></div>').join('')||'<p class="muted">無</p>'}
 function render(){
   const q=$('#q').value.trim().toLowerCase(),days=+$('#days').value,edu=$('#onlyEdu').checked,now=Date.now();
   const L=ALL.filter(v=>(!days||now-v.ts<=days*864e5)&&(!edu||isEdu(v))&&(!q||[v.loc,v.org,v.host,v.page,v.ref,v.ip].join(' ').toLowerCase().includes(q)));
   const ips=new Set(L.map(v=>v.ip)).size, eduN=L.filter(isEdu).length, tw=L.filter(v=>/TW$/.test(v.loc||'')).length;
-  $('#stats').innerHTML=[[L.length,'瀏覽次數'],[ips,'不同 IP'],[tw,'來自台灣'],[eduN,'學術網路']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
+  $('#stats').innerHTML=[[L.length,'瀏覽次數'],[ips,'不同 IP'],[tw,'來自台灣'],[eduN,'學術網路'],[med(L),'停留中位數']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
   $('#byLoc').innerHTML=tally(L,v=>v.loc); $('#byOrg').innerHTML=tally(L,v=>v.org); $('#byPage').innerHTML=tally(L,v=>v.page);
-  $('#rows').innerHTML=L.slice(0,1000).map(v=>'<tr class="'+(isEdu(v)?'edu':'')+'"><td>'+esc(v.time)+'</td><td>'+esc(v.loc)+'</td><td>'+esc(v.org)+'</td><td>'+esc(v.host)+'</td><td>'+esc(v.page)+'</td><td>'+esc(refShort(v.ref))+'</td><td>'+esc(v.ip)+'</td><td>'+dev(v.ua)+'</td></tr>').join('')||'<tr><td colspan="8">尚無紀錄</td></tr>';
+  $('#rows').innerHTML=L.slice(0,1000).map(v=>'<tr class="'+(isEdu(v)?'edu':'')+'"><td>'+esc(v.time)+'</td><td>'+esc(v.loc)+'</td><td>'+esc(v.org)+'</td><td>'+esc(v.host)+'</td><td>'+esc(v.page)+'</td><td>'+durTxt(v)+'</td><td>'+(v.end&&v.end.scroll!=null?v.end.scroll+'%':'—')+'</td><td>'+esc(refShort(v.ref))+'</td><td>'+esc(v.ip)+'</td><td>'+dev(v.ua)+'</td></tr>').join('')||'<tr><td colspan="10">尚無紀錄</td></tr>';
 }
 $('#go').onclick=login; $('#pwd').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
 ['#q','#days','#onlyEdu'].forEach(s=>$(s).addEventListener('input',render)); $('#reload').onclick=load;
