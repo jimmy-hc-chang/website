@@ -13,17 +13,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=018bac8d">
-<style>html.lang-en .lz,html.lang-en [lang="zh-Hant"]:not(.langsw *),html.lang-en .bz,html.lang-zh .le,html.lang-zh .bz,html.lang-en .lsep,html.lang-zh .lsep{display:none!important}
-.langsw{display:inline-flex;gap:2px;margin-left:12px;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.78rem;vertical-align:middle}
-.langsw button{font:inherit;background:none;border:0;color:inherit;padding:2px 9px;border-radius:999px;cursor:pointer;opacity:.75}
+<style>html.lang-en .lz,html.lang-en .lzx,html.lang-en [lang="zh-Hant"],html.lang-en .bz,html.lang-en .lsep,html.lang-en .pz,html.lang-en .zh-row,html.lang-both .en-only{display:none!important}
+.brandwrap{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.bar-in{gap:10px}
+@media (min-width:901px){.bar nav a{padding:6px 10px}}
+.langsw{display:inline-flex;gap:2px;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.72rem;vertical-align:middle;white-space:nowrap}
+.langsw button{font:inherit;background:none;border:0;color:inherit;padding:1px 7px;border-radius:999px;cursor:pointer;opacity:.75}
 .langsw button[aria-pressed="true"]{background:#c98a5e;color:#fff;opacity:1}
 </style>
 
 </head>
 <body class="p-cv">
 <header class="bar"><div class="wrap bar-in">
-  <a class="brand" href="index.html">Jimmy Hung-Chi Chang <span lang="zh-Hant">張弘佶</span></a>
-  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html" aria-current="page">CV<span lang="zh-Hant">學經歷</span></a></nav><div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button><button type="button" data-l="both">雙語</button></div>
+  <div class="brandwrap"><a class="brand" href="index.html">Jimmy Hung-Chi Chang <span lang="zh-Hant">張弘佶</span></a><div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="both">中文</button></div></div>
+  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html" aria-current="page">CV<span lang="zh-Hant">學經歷</span></a></nav>
 </div></header>
 <section class="hero page-hero"><div class="wrap hero-in"><div class="hero-text">
   <h1>CV <span lang="zh-Hant">學經歷</span></h1>
@@ -47,30 +50,30 @@
       </div>
       <div class="cv-row">
         <dt>Research projects<br><span lang="zh-Hant">參與研究計畫</span></dt>
-      <dd class="cv-note">Research assistant on all projects below; PI Shih-Hsin Chen unless noted. Official titles are in Chinese.<br><span class="cv-zh" lang="zh-Hant">以下計畫皆擔任研究助理，主持人為陳詩欣教授。</span></dd>
-      <dd><b>2026/8–</b> 建構人工智慧賦能之新興科技創新生態系：實踐負責任的創新科技治理（NSTC 115-2410-H-A49-022-MY3）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會 · National Science and Technology Council (NSTC)</span></dd>
-      <dd><b>2026/1–2027/12</b> 人工智慧驅動醫療科技創新：台灣與西班牙的系統創新轉型 <i>AI-Enabled Healthcare Innovation: Systematic Transformation in Taiwan and Spain</i>（與 INGENIO (CSIC-UPV) 共同執行）（NSTC 115-2927-I-A49-514）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會（國科會—CSIC 雙邊合作） · NSTC–CSIC bilateral cooperation</span></dd>
-      <dd><b>2026/8–</b> 提升科技政策創新研究學術影響力與學術成果國際化（研究發展處提升人社領域學術研究影響力與學術成果國際化方案）<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
-      <dd><b>2026/5–</b> 建構以人為本的人工智慧與人型機器人生態系統：以智慧生醫與智慧製造之負責任創新治理為核心<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
-      <dd><b>2025/5–</b> 以人為本的高科技生態圈人文社會觀點的整合研究計畫第 III 期：實踐負責任的創新，建構以人為本包容導向智慧醫療高科技生態圈<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
-      <dd><b>2024/8–</b> 智慧生醫永續創新轉型動態模型建置（NSTC 113-2410-H-A49-019-MY2）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會 · NSTC</span></dd>
-      <dd><b>2024/5–</b> 以人為本的高科技生態圈人文社會觀點的整合研究計畫第 II 期：以人為本的人工智慧醫療生態圈治理模式建構<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
-      <dd><b>2023/2–2023/7</b> 永續科技與社會創新創業生態系跨域人才培育計畫<br><span class="cv-zh" lang="zh-Hant">教育部 · Ministry of Education</span></dd>
-      <dd><b>2022/7–</b> 新興科技產業動態科技治理模型建置（NSTC 110-2628-H-A49-002-MY3）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會 · NSTC</span></dd>
-      <dd><b>2022/7–2024/3</b> 建構創新生態系：印度與台灣製藥及醫療器材產業之啟示（國際合作計畫；<a href="visits.html#india">2023 年印度田野研究</a>）（NSTC 111-2923-H-A49-001-MY2）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會 · NSTC international cooperation</span></dd>
-      <dd><b>2022/6–2023/6</b> 新興智慧科技創新生態系（NSTC 109-2511-H-009-007）<br><span class="cv-zh" lang="zh-Hant">國家科學及技術委員會 · NSTC</span></dd>
+      <dd class="cv-note">Research assistant on all projects below; PI Shih-Hsin Chen unless noted. English titles are those registered with the funder.<br><span class="cv-zh" lang="zh-Hant">以下計畫皆擔任研究助理，主持人為陳詩欣教授。</span></dd>
+      <dd><b>2026/8–</b> <i>Building AI-Enabled Emerging Technology Ecosystem: Responsible Innovation and Science Technology Governance</i> (NSTC 115-2410-H-A49-022-MY3), National Science and Technology Council<br><span class="cv-zh" lang="zh-Hant">建構人工智慧賦能之新興科技創新生態系：實踐負責任的創新科技治理 · 國家科學及技術委員會</span></dd>
+      <dd><b>2026/1–2027/12</b> <i>AI-Enabled Healthcare Innovation: Systematic Transformation in Taiwan and Spain</i> (NSTC 115-2927-I-A49-514), with INGENIO (CSIC-UPV); NSTC–CSIC bilateral cooperation<br><span class="cv-zh" lang="zh-Hant">人工智慧驅動醫療科技創新：台灣與西班牙的系統創新轉型（與 INGENIO (CSIC-UPV) 共同執行） · 國家科學及技術委員會（國科會—CSIC 雙邊合作）</span></dd>
+      <dd class="zh-row"><b>2026/8–</b> 提升科技政策創新研究學術影響力與學術成果國際化（研究發展處提升人社領域學術研究影響力與學術成果國際化方案）<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
+      <dd class="zh-row"><b>2026/5–</b> 建構以人為本的人工智慧與人型機器人生態系統：以智慧生醫與智慧製造之負責任創新治理為核心<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
+      <dd class="zh-row"><b>2025/5–</b> 以人為本的高科技生態圈人文社會觀點的整合研究計畫第 III 期：實踐負責任的創新，建構以人為本包容導向智慧醫療高科技生態圈<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
+      <dd><b>2024/8–</b> <i>Modeling the Dynamics of Sustainable Transition Pathway in Intelligent and Biomedical Innovation Ecosystem</i> (NSTC 113-2410-H-A49-019-MY2), National Science and Technology Council<br><span class="cv-zh" lang="zh-Hant">智慧生醫永續創新轉型動態模型建置 · 國家科學及技術委員會</span></dd>
+      <dd class="zh-row"><b>2024/5–</b> 以人為本的高科技生態圈人文社會觀點的整合研究計畫第 II 期：以人為本的人工智慧醫療生態圈治理模式建構<br><span class="cv-zh" lang="zh-Hant">國立陽明交通大學人文與社會科學研究中心 · NYCU</span></dd>
+      <dd class="zh-row"><b>2023/2–2023/7</b> 永續科技與社會創新創業生態系跨域人才培育計畫<br><span class="cv-zh" lang="zh-Hant">教育部 · Ministry of Education</span></dd>
+      <dd><b>2022/7–</b> <i>Modeling Dynamics of Science and Technology Governance in Emerging Sectors</i> (NSTC 110-2628-H-A49-002-MY3), National Science and Technology Council<br><span class="cv-zh" lang="zh-Hant">新興科技產業動態科技治理模型建置 · 國家科學及技術委員會</span></dd>
+      <dd><b>2022/7–2024/3</b> <i>Building Innovation Ecosystem: Lessons from a Comparative Study on Pharmaceuticals and Medical devices Industries of India and Taiwan</i> (NSTC 111-2923-H-A49-001-MY2), NSTC international cooperation; <a href="visits.html#india">fieldwork in India, 2023</a><br><span class="cv-zh" lang="zh-Hant">建構創新生態系：印度與台灣製藥及醫療器材產業之啟示（國際合作計畫；2023 年印度田野研究） · 國家科學及技術委員會</span></dd>
+      <dd><b>2022/6–2023/6</b> <i>Emerging Intelligent Innovation Ecosystem</i> (NSTC 109-2511-H-009-007), National Science and Technology Council<br><span class="cv-zh" lang="zh-Hant">新興智慧科技創新生態系 · 國家科學及技術委員會</span></dd>
       </div>
       <div class="cv-row">
         <dt>Grants<br><span lang="zh-Hant">個人獲得補助</span></dt>
       <dd>NYCU Higher Education Sprout Project, doctoral student overseas research grant — University of Technology Sydney, 2026 (115DR003)<br><span class="cv-zh" lang="zh-Hant">陽明交大高教深耕計畫選送博士生赴國外移地研究補助：澳洲雪梨科技大學（2026，案號 115DR003）</span></dd>
       <dd>NYCU Higher Education Sprout Project, doctoral student overseas research grant — Edinburgh Napier University, 2024<br><span class="cv-zh" lang="zh-Hant">陽明交大高教深耕計畫選送博士生赴國外移地研究補助：英國愛丁堡納皮爾大學（2024）</span></dd>
       <dd>NSTC travel grant for graduate students attending international conferences — 16th Global TechMining Conference, Wuhan, 2026 (115PGFA)<br><span class="cv-zh" lang="zh-Hant">國科會補助國內研究生出席國際學術會議：2026 全球科技探勘研討會（武漢，核定 115PGFA）</span></dd>
-      <dd>Ministry of Education 學海飛颺 scholarship for overseas study — exchange semester at Okayama Shoka University, Japan, 2019<br><span class="cv-zh" lang="zh-Hant">教育部學海飛颺獎學金：日本岡山商科大學交換學生半年（2019）</span></dd>
+      <dd>Ministry of Education <span lang="zh-Hant">學海飛颺</span> scholarship for overseas study — exchange semester at Okayama Shoka University, Japan, 2019<br><span class="cv-zh" lang="zh-Hant">教育部學海飛颺獎學金：日本岡山商科大學交換學生半年（2019）</span></dd>
       </div>
       <div class="cv-row">
         <dt>Industry<br><span lang="zh-Hant">業界經歷</span></dt>
       <dd>Mechanical Engineer, Parts — Jabil Green Point (NYSE: JBL) (2014–2016): mold development, mold cooling-channel design, hardware and CNC milling<br><span class="cv-zh" lang="zh-Hant">美商捷普綠點高新科技（美股代號：JBL）MFG I 一等零件機械工程師（2014–2016）：模具開發、模具冷卻水路設計、五金與 CNC 銑削</span></dd>
-      <dd>System Application Engineer — Industrial Technology Research Institute (ITRI), Electronic and Optoelectronic System Research Laboratories (Mar–Sep 2023): placed at 聯騏技研股份有限公司 for hardware–software integration of access-control and smart-lock products (Bluetooth, NFC, Wi-Fi), under a Ministry of Economic Affairs semiconductor talent programme<br><span class="cv-zh" lang="zh-Hant">工業技術研究院電子與光電系統研究所系統應用工程師（2023 年 3–9 月）：經濟部工業局「半導體產學研共育人才實務能力精進計畫」培訓（化合物半導體材料元件檢測與 AIoT 應用），派駐聯騏技研股份有限公司，負責門禁與智慧鎖軟硬體整合（Bluetooth、NFC、Wi-Fi）</span></dd>
+      <dd>System Application Engineer — Industrial Technology Research Institute (ITRI), Electronic and Optoelectronic System Research Laboratories (Mar–Sep 2023): placed at Nestech<span lang="zh-Hant">（聯騏技研股份有限公司）</span> for hardware–software integration of access-control and smart-lock products (Bluetooth, NFC, Wi-Fi), under a Ministry of Economic Affairs semiconductor talent programme<br><span class="cv-zh" lang="zh-Hant">工業技術研究院電子與光電系統研究所系統應用工程師（2023 年 3–9 月）：經濟部工業局「半導體產學研共育人才實務能力精進計畫」培訓（化合物半導體材料元件檢測與 AIoT 應用），派駐聯騏技研股份有限公司，負責門禁與智慧鎖軟硬體整合（Bluetooth、NFC、Wi-Fi）</span></dd>
       <dd>Project Engineer (cooperative education) — Leadertek Precision Inc. (2009–2012): machining of ball screws and linear guideways<br><span class="cv-zh" lang="zh-Hant">鼎仕機構律廷科技股份有限公司建教合作專案工程師（2009–2012）：滾珠螺桿與線性滑軌加工</span></dd>
       </div>
       <div class="cv-row">
@@ -80,12 +83,12 @@
       </div>
       <div class="cv-row">
         <dt>Invited talks<br><span lang="zh-Hant">受邀演講</span></dt>
-      <dd>Instructor, 「科技教育融入實作：魔法棒智慧財產權跨域素養培育」, Department of Public Affairs and Civic Education, National Changhua University of Education (Nov 2025)<br><span class="cv-zh" lang="zh-Hant">國立彰化師範大學公共事務與公民教育學系 114 年度精進師資素質與特色發展子計畫 8「科技教育融入實作：魔法棒智慧財產權跨域素養培育」講師（2025 年 11 月）</span></dd>
-      <dd>Invited lecture, 「論文研究方法分享」, course 「管理決策資訊系統」, Department of Business Administration, National Changhua University of Education (Nov 2022)<br><span class="cv-zh" lang="zh-Hant">國立彰化師範大學企業管理學系「管理決策資訊系統」課程演講：論文研究方法分享（2022 年 11 月）</span></dd>
+      <dd>Instructor, electronic-wand and intellectual-property workshop<span lang="zh-Hant"> 「科技教育融入實作：魔法棒智慧財產權跨域素養培育」</span>, Department of Public Affairs and Civic Education, National Changhua University of Education (Nov 2025)<br><span class="cv-zh" lang="zh-Hant">國立彰化師範大學公共事務與公民教育學系 114 年度精進師資素質與特色發展子計畫 8「科技教育融入實作：魔法棒智慧財產權跨域素養培育」講師（2025 年 11 月）</span></dd>
+      <dd>Invited lecture on research methods for theses<span lang="zh-Hant">, 「論文研究方法分享」, course 「管理決策資訊系統」</span>, Department of Business Administration, National Changhua University of Education (Nov 2022)<br><span class="cv-zh" lang="zh-Hant">國立彰化師範大學企業管理學系「管理決策資訊系統」課程演講：論文研究方法分享（2022 年 11 月）</span></dd>
       </div>
       <div class="cv-row">
         <dt>Book chapter<br><span lang="zh-Hant">專書論文</span></dt>
-      <dd>Chapter 2, “Innovation and entrepreneurship ecosystems in smart healthcare” [English rendering of the Chinese title], in <i>智慧醫療整合照護</i> (Wu-Nan, 2026), with Shih-Hsin Chen (NYCU), Hung-Yu Chuang (Associate Professor and Director, Graduate Institute of Technology, Innovation and Intellectual Property Management, National Chengchi University), 葉忠祐 (組長, 創新育成中心, Technology Transfer and Incubation Center, National Health Research Institutes) and 杜雅菱 (NHRI)<br><span class="cv-zh" lang="zh-Hant">陳詩欣、莊弘鈺、葉忠祐、張弘佶、杜雅菱（2026）。第二章〈智慧醫療創新創業生態系〉。載於《智慧醫療整合照護》。五南。ISBN 978-626-442-294-9。合著者：莊弘鈺（政治大學科技管理與智慧財產研究所副教授兼所長）、葉忠祐（國家衛生研究院技轉及育成中心創新育成中心組長）、杜雅菱（國家衛生研究院技轉及育成中心創新育成中心）</span></dd>
+      <dd>Chapter 2, “Innovation and entrepreneurship ecosystems in smart healthcare” [English rendering of the Chinese title], in <i><span lang="zh-Hant">智慧醫療整合照護 </span>[Integrated smart healthcare]</i> (Wu-Nan, 2026), with Shih-Hsin Chen (NYCU), Hung-Yu Chuang (Associate Professor and Director, Graduate Institute of Technology, Innovation and Intellectual Property Management, National Chengchi University)<span lang="zh-Hant">, 葉忠祐 (組長, 創新育成中心, Technology Transfer and Incubation Center, National Health Research Institutes) and 杜雅菱 (NHRI)</span><span class="en-only"> and two co-authors from the Technology Transfer and Incubation Center, National Health Research Institutes</span><br><span class="cv-zh" lang="zh-Hant">陳詩欣、莊弘鈺、葉忠祐、張弘佶、杜雅菱（2026）。第二章〈智慧醫療創新創業生態系〉。載於《智慧醫療整合照護》。五南。ISBN 978-626-442-294-9。合著者：莊弘鈺（政治大學科技管理與智慧財產研究所副教授兼所長）、葉忠祐（國家衛生研究院技轉及育成中心創新育成中心組長）、杜雅菱（國家衛生研究院技轉及育成中心創新育成中心）</span></dd>
       </div>
       <div class="cv-row">
         <dt>Awards<br><span lang="zh-Hant">獎項</span></dt>
@@ -195,14 +198,25 @@ function prep(){
   // block pairs by class
   document.querySelectorAll('.zh,.ur-zh,.wp-zh,.cv-zh').forEach(function(z){var pe=z.previousElementSibling;
     if(pe&&!isZhEl(pe)&&pe.tagName!=='BR'&&!CJK.test(pe.textContent))pe.classList.add('le')});
+  // strict: any remaining CJK outside zh-marked elements -> lzx (hidden only in EN)
+  var RUN=/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]+(?:\s*[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]+)*/g;
+  var w4=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ts4=[];
+  while((n=w4.nextNode()))if(!skip(n.parentNode))ts4.push(n);
+  ts4.forEach(function(t){var p=t.parentNode,v=t.nodeValue;if(!CJK.test(v))return;
+    if(p.closest&&p.closest('[lang="zh-Hant"],.lz,.lzx'))return;
+    var inSvg=!!(p.closest&&p.closest('svg'));
+    if(inSvg&&!LAT.test(v)){var c=p.getAttribute('class')||'';if(!/\blz\b/.test(c))p.setAttribute('class',(c+' lzx').trim());return}
+    var frag=document.createDocumentFragment(),last=0,m;RUN.lastIndex=0;
+    while((m=RUN.exec(v))){if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));frag.appendChild(mk(t,inSvg,'lzx',m[0]));last=RUN.lastIndex}
+    if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));p.replaceChild(frag,t)});
 }
-function set(l){var h=document.documentElement;h.classList.remove('lang-en','lang-zh','lang-both');h.classList.add('lang-'+l);
-  h.setAttribute('lang',l==='zh'?'zh-Hant':'en');
+function set(l){var h=document.documentElement;if(l!=='en')l='both';h.classList.remove('lang-en','lang-zh','lang-both');h.classList.add('lang-'+l);
+  h.setAttribute('lang','en');
   document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
   try{localStorage.setItem('sitelang',l)}catch(e){}}
 prep();
 var l=null;try{l=localStorage.getItem('sitelang')}catch(e){}
-if(!l)l=/^zh/i.test(navigator.language||'')?'zh':'en';
+if(!l)l=/^zh/i.test(navigator.language||'')?'both':'en';
 set(l);
 document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();

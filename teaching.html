@@ -13,17 +13,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=018bac8d">
-<style>html.lang-en .lz,html.lang-en [lang="zh-Hant"]:not(.langsw *),html.lang-en .bz,html.lang-zh .le,html.lang-zh .bz,html.lang-en .lsep,html.lang-zh .lsep{display:none!important}
-.langsw{display:inline-flex;gap:2px;margin-left:12px;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.78rem;vertical-align:middle}
-.langsw button{font:inherit;background:none;border:0;color:inherit;padding:2px 9px;border-radius:999px;cursor:pointer;opacity:.75}
+<style>html.lang-en .lz,html.lang-en .lzx,html.lang-en [lang="zh-Hant"],html.lang-en .bz,html.lang-en .lsep,html.lang-en .pz,html.lang-en .zh-row,html.lang-both .en-only{display:none!important}
+.brandwrap{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.bar-in{gap:10px}
+@media (min-width:901px){.bar nav a{padding:6px 10px}}
+.langsw{display:inline-flex;gap:2px;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.72rem;vertical-align:middle;white-space:nowrap}
+.langsw button{font:inherit;background:none;border:0;color:inherit;padding:1px 7px;border-radius:999px;cursor:pointer;opacity:.75}
 .langsw button[aria-pressed="true"]{background:#c98a5e;color:#fff;opacity:1}
 </style>
 
 </head>
 <body class="p-teaching">
 <header class="bar"><div class="wrap bar-in">
-  <a class="brand" href="index.html">Jimmy Hung-Chi Chang <span lang="zh-Hant">張弘佶</span></a>
-  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html" aria-current="page">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html">CV<span lang="zh-Hant">學經歷</span></a></nav><div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button><button type="button" data-l="both">雙語</button></div>
+  <div class="brandwrap"><a class="brand" href="index.html">Jimmy Hung-Chi Chang <span lang="zh-Hant">張弘佶</span></a><div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="both">中文</button></div></div>
+  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html" aria-current="page">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html">CV<span lang="zh-Hant">學經歷</span></a></nav>
 </div></header>
 <section class="hero page-hero"><div class="wrap hero-in"><div class="hero-text">
   <h1>Teaching &amp; industry <span lang="zh-Hant">教學與產學</span></h1>
@@ -44,8 +47,8 @@
 
   <h2 class="lbl">Invited talks <span lang="zh-Hant">受邀演講</span></h2>
   <ul class="ind">
-    <li><b>National Changhua University of Education, Department of Public Affairs and Civic Education (Nov 2025)</b> — instructor, 「科技教育融入實作：魔法棒智慧財產權跨域素養培育」: a hands-on workshop combining building an electronic wand with intellectual-property literacy.<br><span lang="zh-Hant">國立彰化師範大學公共事務與公民教育學系 114 年度精進師資素質與特色發展子計畫 8「科技教育融入實作：魔法棒智慧財產權跨域素養培育」講師。</span></li>
-    <li><b>National Changhua University of Education, Department of Business Administration (Nov 2022)</b> — invited lecture on research methods for theses, in the course 「管理決策資訊系統」.<br><span lang="zh-Hant">國立彰化師範大學企業管理學系「管理決策資訊系統」課程演講：論文研究方法分享。</span></li>
+    <li><b>National Changhua University of Education, Department of Public Affairs and Civic Education (Nov 2025)</b> — instructor<span lang="zh-Hant">, 「科技教育融入實作：魔法棒智慧財產權跨域素養培育」</span>: a hands-on workshop combining building an electronic wand with intellectual-property literacy.<br><span lang="zh-Hant">國立彰化師範大學公共事務與公民教育學系 114 年度精進師資素質與特色發展子計畫 8「科技教育融入實作：魔法棒智慧財產權跨域素養培育」講師。</span></li>
+    <li><b>National Changhua University of Education, Department of Business Administration (Nov 2022)</b> — invited lecture on research methods for theses, in <span class="en-only">a business-administration course</span><span lang="zh-Hant">the course 「管理決策資訊系統」</span>.<br><span lang="zh-Hant">國立彰化師範大學企業管理學系「管理決策資訊系統」課程演講：論文研究方法分享。</span></li>
   </ul>
 
   <h2 class="lbl">AI in teaching and research <span lang="zh-Hant">AI 融入教學與研究</span></h2>
@@ -57,15 +60,15 @@
 
   <div class="teachfigs">
   <figure class="teachfig"><img src="assets/teaching.jpg" alt="Leading a hands-on soldering workshop" loading="lazy"><figcaption>The electronic-wand and intellectual-property workshop, National Changhua University of Education, 2025. <span lang="zh-Hant">彰師大「魔法棒智慧財產權跨域素養培育」實作課程（2025）。</span></figcaption></figure>
-  <figure class="teachfig"><img src="assets/talk-ncue-2022.jpg" alt="Online invited talk on research methods, shown to a classroom" loading="lazy"><figcaption>Invited talk on research methods (online), course 「管理決策資訊系統」, Department of Business Administration, National Changhua University of Education, November 2022. <span lang="zh-Hant">彰師大企管系「管理決策資訊系統」課程演講〈論文研究方法分享〉（線上，2022 年 11 月）。</span></figcaption></figure>
+  <figure class="teachfig"><img src="assets/talk-ncue-2022.jpg" alt="Online invited talk on research methods, shown to a classroom" loading="lazy"><figcaption>Invited talk on research methods (online), <span lang="zh-Hant">course 「管理決策資訊系統」, </span>Department of Business Administration, National Changhua University of Education, November 2022. <span lang="zh-Hant">彰師大企管系「管理決策資訊系統」課程演講〈論文研究方法分享〉（線上，2022 年 11 月）。</span></figcaption></figure>
   </div>
 
   <h2 class="lbl">Industry experience <span lang="zh-Hant">業界與產學經驗</span></h2>
   <ul class="ind">
     <li><b>Mechanical Engineer, Parts</b> — Jabil Green Point (NYSE: JBL) (2014–2016): mold development, mold cooling-channel design, hardware and CNC milling.<br><span lang="zh-Hant">美商捷普綠點高新科技（美股代號：JBL）MFG I 一等零件機械工程師（2014–2016）：模具開發、模具冷卻水路設計、五金與 CNC 銑削。</span></li>
-    <li><b>System Application Engineer</b> — Industrial Technology Research Institute (ITRI), Electronic and Optoelectronic System Research Laboratories (Mar–Sep 2023): placed at 聯騏技研股份有限公司 for hardware–software integration of access-control and smart-lock products (Bluetooth, NFC, Wi-Fi), under a Ministry of Economic Affairs semiconductor talent programme.<br><span lang="zh-Hant">工業技術研究院電子與光電系統研究所系統應用工程師（2023 年 3–9 月）：經濟部工業局「半導體產學研共育人才實務能力精進計畫」培訓（化合物半導體材料元件檢測與 AIoT 應用），派駐聯騏技研股份有限公司，負責門禁與智慧鎖軟硬體整合（Bluetooth、NFC、Wi-Fi）。</span></li>
+    <li><b>System Application Engineer</b> — Industrial Technology Research Institute (ITRI), Electronic and Optoelectronic System Research Laboratories (Mar–Sep 2023): placed at Nestech<span lang="zh-Hant">（聯騏技研股份有限公司）</span> for hardware–software integration of access-control and smart-lock products (Bluetooth, NFC, Wi-Fi), under a Ministry of Economic Affairs semiconductor talent programme.<br><span lang="zh-Hant">工業技術研究院電子與光電系統研究所系統應用工程師（2023 年 3–9 月）：經濟部工業局「半導體產學研共育人才實務能力精進計畫」培訓（化合物半導體材料元件檢測與 AIoT 應用），派駐聯騏技研股份有限公司，負責門禁與智慧鎖軟硬體整合（Bluetooth、NFC、Wi-Fi）。</span></li>
     <li><b>Project Engineer (cooperative education)</b> — Leadertek Precision Inc. (2009–2012): machining of ball screws and linear guideways.<br><span lang="zh-Hant">鼎仕機構律廷科技股份有限公司建教合作專案工程師（2009–2012）：滾珠螺桿與線性滑軌加工。</span></li>
-    <li><b>Industry–academia collaboration with 青滕國際 (2021–2023)</b> — during my MBA, with my advisor, a patent-landscape study for the company's secondary development of CATIA, carried out with its founder and general manager 許心俞; published in 北商學報 (2023).<br><span lang="zh-Hant">碩士班期間與指導教授執行的產學合作：為青滕國際（創辦人兼總經理許心俞）使用的 CATIA 二次開發做專利佈局分析，成果發表於《北商學報》。</span></li>
+    <li><b>Industry–academia collaboration with <span lang="zh-Hant">青滕國際</span><span class="en-only">a Taiwanese company</span> (2021–2023)</b> — during my MBA, with my advisor, a patent-landscape study for the company's secondary development of CATIA, carried out with its founder and general manager 許心俞; published in 北商學報 (2023).<br><span lang="zh-Hant">碩士班期間與指導教授執行的產學合作：為青滕國際（創辦人兼總經理許心俞）使用的 CATIA 二次開發做專利佈局分析，成果發表於《北商學報》。</span></li>
     <li><b>Curator, TEDx NCUE (2020–2021)</b> — curated and organized the event.<br><span lang="zh-Hant">TEDx NCUE 策展人。</span></li>
     <li><b>Assistant Editor, <i>Review of Global Management and Service Science</i> (2022–)</b><br><span lang="zh-Hant">期刊助理編輯。</span></li>
   </ul>
@@ -159,14 +162,25 @@ function prep(){
   // block pairs by class
   document.querySelectorAll('.zh,.ur-zh,.wp-zh,.cv-zh').forEach(function(z){var pe=z.previousElementSibling;
     if(pe&&!isZhEl(pe)&&pe.tagName!=='BR'&&!CJK.test(pe.textContent))pe.classList.add('le')});
+  // strict: any remaining CJK outside zh-marked elements -> lzx (hidden only in EN)
+  var RUN=/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]+(?:\s*[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]+)*/g;
+  var w4=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ts4=[];
+  while((n=w4.nextNode()))if(!skip(n.parentNode))ts4.push(n);
+  ts4.forEach(function(t){var p=t.parentNode,v=t.nodeValue;if(!CJK.test(v))return;
+    if(p.closest&&p.closest('[lang="zh-Hant"],.lz,.lzx'))return;
+    var inSvg=!!(p.closest&&p.closest('svg'));
+    if(inSvg&&!LAT.test(v)){var c=p.getAttribute('class')||'';if(!/\blz\b/.test(c))p.setAttribute('class',(c+' lzx').trim());return}
+    var frag=document.createDocumentFragment(),last=0,m;RUN.lastIndex=0;
+    while((m=RUN.exec(v))){if(m.index>last)frag.appendChild(document.createTextNode(v.slice(last,m.index)));frag.appendChild(mk(t,inSvg,'lzx',m[0]));last=RUN.lastIndex}
+    if(last<v.length)frag.appendChild(document.createTextNode(v.slice(last)));p.replaceChild(frag,t)});
 }
-function set(l){var h=document.documentElement;h.classList.remove('lang-en','lang-zh','lang-both');h.classList.add('lang-'+l);
-  h.setAttribute('lang',l==='zh'?'zh-Hant':'en');
+function set(l){var h=document.documentElement;if(l!=='en')l='both';h.classList.remove('lang-en','lang-zh','lang-both');h.classList.add('lang-'+l);
+  h.setAttribute('lang','en');
   document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
   try{localStorage.setItem('sitelang',l)}catch(e){}}
 prep();
 var l=null;try{l=localStorage.getItem('sitelang')}catch(e){}
-if(!l)l=/^zh/i.test(navigator.language||'')?'zh':'en';
+if(!l)l=/^zh/i.test(navigator.language||'')?'both':'en';
 set(l);
 document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();
