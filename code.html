@@ -13,12 +13,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=b1c396a0">
+<style>html.lang-en .lz,html.lang-en [lang="zh-Hant"]:not(.langsw *),html.lang-en .bz,html.lang-zh .le,html.lang-zh .bz,html.lang-en .lsep,html.lang-zh .lsep{display:none!important}
+.langsw{display:inline-flex;gap:2px;margin-left:12px;border:1px solid currentColor;border-radius:999px;padding:2px;font-size:.78rem;vertical-align:middle}
+.langsw button{font:inherit;background:none;border:0;color:inherit;padding:2px 9px;border-radius:999px;cursor:pointer;opacity:.75}
+.langsw button[aria-pressed="true"]{background:#c98a5e;color:#fff;opacity:1}
+</style>
 
 </head>
 <body class="p-code">
 <header class="bar"><div class="wrap bar-in">
   <a class="brand" href="index.html">Jimmy Hung-Chi Chang <span lang="zh-Hant">張弘佶</span></a>
-  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html" aria-current="page">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html">CV<span lang="zh-Hant">學經歷</span></a></nav>
+  <nav aria-label="Pages"><a href="index.html">Home<span lang="zh-Hant">首頁</span></a><a href="papers.html">Papers<span lang="zh-Hant">論文</span></a><a href="code.html" aria-current="page">Code &amp; data<span lang="zh-Hant">程式與資料</span></a><a href="teaching.html">Teaching<span lang="zh-Hant">教學與產學</span></a><a href="visits.html">Visits<span lang="zh-Hant">移地研究</span></a><a href="cv.html">CV<span lang="zh-Hant">學經歷</span></a></nav><div class="langsw" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="zh">中文</button><button type="button" data-l="both">雙語</button></div>
 </div></header>
 <section class="hero page-hero"><div class="wrap hero-in"><div class="hero-text">
   <h1>Code &amp; data <span lang="zh-Hant">程式與資料</span></h1>
@@ -172,6 +177,78 @@ setInterval(function(){if(document.visibilityState==='visible')upd();},20000);
 var send=function(){fetch(DB+'/siteVisits.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)}).then(function(r){return r.json();}).then(function(d){key=d&&d.name;}).catch(function(){});};
 fetch('https://ipinfo.io/json').then(function(r){return r.json();}).then(function(d){e.ip=d.ip||'unknown';e.loc=[d.city,d.region,d.country].filter(Boolean).join('・');e.org=d.org||'';e.host=d.hostname||'';}).catch(function(){}).then(send);
 }catch(x){}})();
+</script>
+<script>(function(){
+var CJK=/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/, LAT=/[A-Za-z]/;
+function isZhEl(e){return e.nodeType===1&&(e.getAttribute('lang')==='zh-Hant'||e.classList.contains('lz'))}
+function skip(e){return e.closest&&e.closest('script,style,.langsw,code,pre,textarea')}
+function wrap(t,cls){var s=document.createElement('lang-t');s.className=cls;t.parentNode.insertBefore(s,t);s.appendChild(t);return s}
+var CJKG=/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef]/;
+function mk(t,inSvg,cls,txt){var e=inSvg?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('lang-t');
+  if(inSvg)e.setAttribute('class',cls);else e.className=cls;e.textContent=txt;return e}
+function splitMixed(t){
+  var v=t.nodeValue; if(!(CJK.test(v)&&LAT.test(v)))return;
+  var p=t.parentNode; if(p.closest&&p.closest('[lang="zh-Hant"]'))return;
+  var inSvg=!!(p.closest&&p.closest('svg'));
+  var i=v.search(CJKG); var head=v.slice(0,i);
+  if(!LAT.test(head))return;
+  if(LAT.test(v.slice(i))&&v.length>40)return;
+  var frag=document.createDocumentFragment();
+  var lead=head.match(/^\s*/)[0]; if(lead)frag.appendChild(document.createTextNode(lead));
+  var body=head.slice(lead.length); var tr=body.match(/\s*$/)[0];
+  var core=body.slice(0,body.length-tr.length),sep=core.match(/[\s·\/|–—:,]+$/);sep=sep?sep[0]:'';
+  frag.appendChild(mk(t,inSvg,'le',core.slice(0,core.length-sep.length)));
+  if(sep)frag.appendChild(mk(t,inSvg,'lsep',sep));
+  if(tr)frag.appendChild(document.createTextNode(tr));
+  var rest=v.slice(i),re=/[\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef][\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef\s，、。：；（）]*/g,last=0,m;
+  while((m=re.exec(rest))){if(m.index>last)frag.appendChild(document.createTextNode(rest.slice(last,m.index)));frag.appendChild(mk(t,inSvg,'lz',m[0]));last=re.lastIndex}
+  if(last<rest.length)frag.appendChild(document.createTextNode(rest.slice(last)));
+  p.replaceChild(frag,t);
+}
+function prep(){
+  var root=document.body,w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ts=[],n;
+  while((n=w.nextNode()))if(!skip(n.parentNode))ts.push(n);
+  ts.forEach(splitMixed);
+  // parents with separate latin-only and cjk-only text children
+  var w2=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ts2=[];
+  while((n=w2.nextNode()))if(!skip(n.parentNode))ts2.push(n);
+  ts2.forEach(function(t){var p=t.parentNode;var pc=p.getAttribute&&p.getAttribute('class')||'';if(/\b(le|lz)\b/.test(pc))return;
+    if(p.closest('[lang="zh-Hant"]'))return;
+    var v=t.nodeValue;if(CJK.test(v)&&!LAT.test(v)&&!/^[\s、，]|[、，]\s*$/.test(v)&&(p.closest('svg')||[].some.call(p.childNodes,function(c){return c!==t&&c.nodeType===3&&LAT.test(c.nodeValue)&&!CJK.test(c.nodeValue)}))){if(p.closest('svg')){if(p.childNodes.length===1&&p.tagName!=='svg')p.setAttribute('class',((p.getAttribute('class')||'')+' lz').trim())}else wrap(t,'lz')}});
+  // inline zh elements: preceding siblings back to previous zh element = english counterpart
+  document.querySelectorAll('[lang="zh-Hant"], .lz').forEach(function(z){
+    if(skip(z)||z.closest('svg'))return; if(z.parentNode.closest&&z.parentNode.closest('[lang="zh-Hant"]'))return;
+    if(/^(P|DIV|LI|DD|DT|H[1-6]|TD|TH|FIGCAPTION|SECTION|ARTICLE|UL|OL|BLOCKQUOTE|TABLE)$/.test(z.tagName)){
+      if(z.closest('.lz')&&z.classList.contains('lz'))return;
+      var pe=z.previousElementSibling;
+      if(pe&&!isZhEl(pe)&&!pe.classList.contains('le')&&pe.tagName===z.tagName&&!CJK.test(pe.textContent)&&LAT.test(pe.textContent))pe.classList.add('le');
+      return;}
+    var nodes=[],s=z.previousSibling;
+    while(s&&!(s.nodeType===1&&(isZhEl(s)||s.classList.contains('le')||s.tagName==='BR'&&nodes.length===0&&false))){
+      if(s.nodeType===1&&s.tagName==='BR'){s.classList.add('bz');s=s.previousSibling;continue}
+      nodes.unshift(s);s=s.previousSibling}
+    var txt=nodes.map(function(x){return x.textContent}).join('');
+    if(!LAT.test(txt)||CJK.test(txt))return;
+    nodes.forEach(function(x){if(x.nodeType===3){if(x.nodeValue.trim())wrap(x,'le')}else x.classList.add('le')});
+  });
+  // svg label pairs: latin-only <text> followed by cjk-only <text>
+  document.querySelectorAll('svg text').forEach(function(t){var v=t.textContent;if(!LAT.test(v)||CJK.test(v))return;
+    var nx=t.nextElementSibling;if(nx&&nx.tagName.toLowerCase()==='text'&&CJK.test(nx.textContent)&&!LAT.test(nx.textContent)){
+      t.setAttribute('class',((t.getAttribute('class')||'')+' le').trim());nx.setAttribute('class',((nx.getAttribute('class')||'')+' lz').trim())}});
+  // block pairs by class
+  document.querySelectorAll('.zh,.ur-zh,.wp-zh,.cv-zh').forEach(function(z){var pe=z.previousElementSibling;
+    if(pe&&!isZhEl(pe)&&pe.tagName!=='BR'&&!CJK.test(pe.textContent))pe.classList.add('le')});
+}
+function set(l){var h=document.documentElement;h.classList.remove('lang-en','lang-zh','lang-both');h.classList.add('lang-'+l);
+  h.setAttribute('lang',l==='zh'?'zh-Hant':'en');
+  document.querySelectorAll('.langsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+  try{localStorage.setItem('sitelang',l)}catch(e){}}
+prep();
+var l=null;try{l=localStorage.getItem('sitelang')}catch(e){}
+if(!l)l=/^zh/i.test(navigator.language||'')?'zh':'en';
+set(l);
+document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
+})();
 </script>
 </body>
 </html>
