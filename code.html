@@ -264,5 +264,21 @@ set(l);
 document.querySelectorAll('.langsw button').forEach(function(b){b.addEventListener('click',function(){set(b.dataset.l)})});
 })();
 </script>
+<script>
+(function(){
+  document.querySelectorAll('.pkg').forEach(function(a){
+    var b=a.querySelector('.btns a[href*="10.5281/zenodo."]'), f=a.querySelector('.facts');
+    if(!b||!f)return;
+    var id=b.getAttribute('href').split('zenodo.').pop();
+    fetch('https://zenodo.org/api/records/'+id).then(function(r){return r.ok?r.json():null}).then(function(j){
+      if(!j||!j.stats)return;
+      var v=j.stats.unique_views, d=j.stats.unique_downloads;
+      var s=document.createElement('span'); s.className='zstat';
+      s.innerHTML='<br><span class="en-only">'+v+' views · '+d+' downloads on Zenodo (all versions)</span><span lang="zh-Hant">Zenodo 瀏覽 '+v+' 次・下載 '+d+' 次（含所有版本）</span>';
+      f.appendChild(s);
+    }).catch(function(){});
+  });
+})();
+</script>
 </body>
 </html>
