@@ -286,6 +286,13 @@ dl.cv{margin:0;display:grid;gap:18px}
 .q1note{font-style:normal;font-size:.78em;opacity:.8}
 .coauth ul{margin:2px 0 10px;padding-left:1.2em;font-size:.9rem}.coauth li{margin:2px 0}.coauth p{margin:6px 0 0}
 
+/* 獨立作者標籤（2026-12-23） */
+.sole{display:inline-block;font-weight:600;font-size:.78rem;padding:1px 9px;border-radius:999px;background:var(--accent-2);color:#fff;margin-right:6px;letter-spacing:.01em}
+.sole span{font-weight:500;opacity:.9}
+.ur-meta .sole{margin-right:8px}
+.st-sole{border-color:#c98a5e!important}
+.st-sole b{color:#e3a774}
+
 /* code page v3 */
 .pkgindex{width:100%;border-collapse:collapse;margin:26px 0 10px;font-size:.95rem;background:var(--paper);border:1px solid var(--line)}
 .pkgindex th{text-align:left;font-weight:600;padding:10px 14px;border-bottom:2px solid var(--ink);font-size:.85rem}
