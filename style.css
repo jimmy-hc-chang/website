@@ -271,6 +271,8 @@ dl.cv{margin:0;display:grid;gap:18px}
 .ur-journal{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:6px 0 0;align-items:center}
 .ur-journal .jn{font-style:italic;font-weight:600}
 .ur-journal .jcr{color:var(--muted)}
+.ur-journal .jbest{color:var(--muted)}
+.ur-journal .jcats{flex-basis:100%;display:flex;flex-wrap:wrap;gap:4px 14px}
 .ur-journal .jnote{flex-basis:100%;color:var(--muted);font-size:.8rem}
 .q{display:inline-block;font-size:.72rem;padding:0 7px;border-radius:999px;color:#fff;background:#888}
 .q.q1{background:#1f6f43}.q.q2{background:#3c6ea8}.q.q3{background:#a8743c}.q.q4{background:#8a4a4a}
