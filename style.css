@@ -298,6 +298,14 @@ dl.cv{margin:0;display:grid;gap:18px}
 /* 代表作實際論文圖（2026-12-23） */
 .rep .rep-fig{display:block;width:100%;height:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:4px;background:#fff}
 
+/* 代表作卡片的期刊資料（2026-12-29） */
+.rep{display:flex;flex-direction:column}
+.rep .rep-meta{margin-top:auto}
+.rep .ur-journal{margin-top:10px;font-size:.8rem}
+.rep .ur-journal .jn,.rep .ur-journal .jcr,.rep .ur-journal .jbest{flex-basis:100%}
+.rep .ur-journal .jn{font-size:.95rem}
+.rep .ur-journal .jcats{flex-direction:column}
+
 /* code page v3 */
 .pkgindex{width:100%;border-collapse:collapse;margin:26px 0 10px;font-size:.95rem;background:var(--paper);border:1px solid var(--line)}
 .pkgindex th{text-align:left;font-weight:600;padding:10px 14px;border-bottom:2px solid var(--ink);font-size:.85rem}
